@@ -1,104 +1,58 @@
+<h2 align="center">
+    <br>
+    观澜 Guanlan — flv.js (community revival)
+    <br>
+    HTML5 FLV Player in pure JavaScript, powered by MSE
+</h2>
 
-flv.js  [![npm](https://img.shields.io/npm/v/flv.js.svg?style=flat)](https://www.npmjs.com/package/flv.js)
-======
-An HTML5 Flash Video (FLV) Player written in pure JavaScript without Flash. LONG LIVE FLV!
+<p align="center">
+  <a href="#why-guanlan">Why Guanlan</a> •
+  <a href="#revival-status">Revival status</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#acknowledgments">Acknowledgments</a>
+</p>
 
-This project relies on [Media Source Extensions][] to work.
+---
 
-**For FLV live stream playback, please consider [mpegts.js][] which is under active development.**
+**Why Guanlan (观澜)?** "观水有术，必观其澜" — to master water, watch its waves. A streaming player reads the flow of media packets and renders the current. Watching a live stream is watching the waves. The name honors the tool's essence.
 
-**This project will become rarely maintained.**
+This is a **community revival** of [flv.js](https://github.com/bilibili/flv.js) — Bilibili's pure-JavaScript FLV player built on Media Source Extensions, powering HTML5 live and on-demand FLV playback without Flash.
 
-[mpegts.js]: https://github.com/xqq/mpegts.js
-## Overview
-flv.js works by transmuxing FLV file stream into ISO BMFF (Fragmented MP4) segments, followed by feeding mp4 segments into an HTML5 `<video>` element through [Media Source Extensions][] API.
+The upstream project has been effectively dormant: the last commit to `main` was September 2021 (same day as the last release v1.6.2), and **24 pull requests** sat unreviewed while 426 open issues accumulated. The community never stopped contributing — the maintainers stopped responding. This repository continues that work.
 
-[Media Source Extensions]: https://w3c.github.io/media-source/
+## Revival status
 
-## Demo
-[http://bilibili.github.io/flv.js/demo/](http://bilibili.github.io/flv.js/demo/)
+- **Fork basis**: upstream `main` at `4234308` (2021-09-13), preserving full history and the original Apache-2.0 license.
+- **Triage**: all 24 open pull requests were reviewed and triaged; playback-correctness fixes land first (codec-change freeze in live-mixing scenarios, A/V sync, big-endian parsing), then the 10 dependency-bump PRs are batched.
+- **Upstream invitation**: every PR and issue author is invited to bring their original PR/issue number here — see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for the full honor roll.
+- The original README is preserved at [docs/README-upstream.md](docs/README-upstream.md).
 
-## Features
-- FLV container with H.264 + AAC / MP3 codec playback
-- Multipart segmented video playback
-- HTTP FLV low latency live stream playback
-- FLV over WebSocket live stream playback
-- Compatible with Chrome, FireFox, Safari 10, IE11 and Edge
-- Extremely low overhead, and hardware accelerated by your browser!
+## Usage
 
-## Installation
 ```bash
-npm install --save flv.js
+npm install guanlan  # or: flv.js revival build
 ```
 
-## Build
-```bash
-npm ci                 # install dependencies / dev-dependences
-npm run build:debug    # debug version flv.js will be emitted to /dist
-npm run build          # minimized release version flv.min.js will be emitted to /dist
-```
-
-[cnpm](https://github.com/cnpm/cnpm) mirror is recommended if you are in Mainland China.
-
-## CORS
-If you use standalone video server for FLV stream, `Access-Control-Allow-Origin` header must be configured correctly on video server for cross-origin resource fetching.
-
-See [cors.md](docs/cors.md) for more details.
-
-## Getting Started
 ```html
-<script src="flv.min.js"></script>
-<video id="videoElement"></video>
+<video id="player" controls></video>
+<script src="guanlan.min.js"></script>
 <script>
-    if (flvjs.isSupported()) {
-        var videoElement = document.getElementById('videoElement');
-        var flvPlayer = flvjs.createPlayer({
-            type: 'flv',
-            url: 'http://example.com/flv/video.flv'
-        });
-        flvPlayer.attachMediaElement(videoElement);
-        flvPlayer.load();
-        flvPlayer.play();
-    }
+    guanlan.createPlayer({
+        type: 'flv',
+        url: 'https://example.com/live/stream.flv'
+    }).attachMediaElement(document.getElementById('player'));
 </script>
 ```
 
-## Limitations
-- MP3 audio codec is currently not working on IE11 / Edge
-- HTTP FLV live stream is not currently working on all browsers, see [livestream.md](docs/livestream.md)
+## Contributing
 
-## Multipart playback
-You only have to provide a playlist for `MediaDataSource`. See [multipart.md](docs/multipart.md)
+Pull requests welcome — bring your original upstream PR number if you had one, and it will be honored in review order.
 
-## Livestream playback
-See [livestream.md](docs/livestream.md)
+## Acknowledgments
 
-## API and Configuration
-See [api.md](docs/api.md)
-
-## Debug
-```bash
-npm ci         # install dependencies / dev-dependences
-npm run dev    # watch file changes and build debug version on the fly
-```
-
-## Design
-See [design.md](docs/design.md)
+flv.js was created by [Bilibili](https://github.com/bilibili) and shaped by hundreds of contributors. Every open PR and issue author at fork time is listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
 ## License
-```
-Copyright (C) 2016 Bilibili. All Rights Reserved.
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-```
-
+This project is released under the [Apache License 2.0](LICENSE). Upstream copyright and license are preserved in full.
