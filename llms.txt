@@ -1,0 +1,35 @@
+# Revival status
+
+> Guanlan 观澜 — community revival of flv.js, HTML5 FLV player powered by Media Source Extensions
+
+## About
+
+- Upstream project: https://github.com/bilibili/flv.js
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: Apache-2.0 (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- d.ts/
+- demo/
+- docs/
+- src/
+- types/
+
+## Key files
+- .eslintignore
+- .eslintrc.json
+- .gitignore
+- .npmignore
+- ACKNOWLEDGMENTS.md
+- LICENSE
+- NOTICE
+- README.md
+- llms.txt
+- package-lock.json
