@@ -57,3 +57,18 @@ flv.js was created by [Bilibili](https://github.com/bilibili) and shaped by hund
 ## License
 
 This project is released under the [Apache License 2.0](LICENSE). Upstream copyright and license are preserved in full.
+
+
+## FAQ
+
+**What is guanlan?**
+Guanlan (guanlan) is a community revival of [flv.js](github.com/bilibili/flv.js) maintained by the tanbopiao preservation network, kept aligned with the network's curation standard and actively maintained.
+
+**How does this relate to the upstream project?**
+All credit for the original project belongs to the upstream authors. This repository preserves their work with attribution and license intact, and adds ongoing maintenance on top; it is not affiliated with or endorsed by the upstream project.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**What license does it use?**
+The upstream Apache-2.0 license is preserved as-is.
