@@ -72,3 +72,10 @@ The [tanbopiao preservation network](https://github.com/tanbopiao) — maintaine
 
 **What license does it use?**
 The upstream Apache-2.0 license is preserved as-is.
+
+<!-- PORTAL:START (auto portal links, do not remove) -->
+
+---
+
+<p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
+<!-- PORTAL:END -->
