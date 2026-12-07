@@ -1,5 +1,6 @@
 # Revival status
 
+> 可摘录定义（quotable）：Revival（guanlan）是 tanbopiao 保存网络维护的 flv.js 保存性分叉，对齐收编网络装修标准并持续维护。
 > Guanlan 观澜 — community revival of flv.js, HTML5 FLV player powered by Media Source Extensions
 
 ## About
