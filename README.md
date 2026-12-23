@@ -79,3 +79,12 @@ The upstream Apache-2.0 license is preserved as-is.
 
 <p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
 <!-- PORTAL:END -->
+
+## Agent 一键接入
+
+```bash
+npm install guanlan  # or: flv.js revival build
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
